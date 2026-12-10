@@ -281,7 +281,7 @@
 
   /* ---------- Summary ---------- */
   const n = items.reduce((s, i) => s + i.qty, 0);
-  $('[data-sum-list]').innerHTML = items.map((i) => `<li><span class="cosum__img"><img src="${esc(i.img)}" alt="" width="64" height="64">${i.qty > 1 ? `<em>${i.qty}</em>` : ''}</span><span><span class="cosum__name">${esc(i.name)}</span><span class="cosum__meta cosum__how">${i.fitted ? `${icon('i-wrench')}Fitted in store` : `${icon('i-truck')}Delivery`}</span></span><b class="cosum__price">${money(i.price * i.qty)}</b></li>`).join('');
+  $('[data-sum-list]').innerHTML = items.map((i) => `<li><span class="cosum__img"><img src="${esc(i.img)}" alt="" width="64" height="64"></span><span><span class="cosum__name">${esc(i.name)}</span><span class="cosum__meta">Qty ${i.qty}</span><span class="cosum__meta cosum__how">${i.fitted ? `${icon('i-wrench')}Fitted in store` : `${icon('i-truck')}Delivery`}</span></span><b class="cosum__price">${money(i.price * i.qty)}</b></li>`).join('');
   $('[data-sum-count]').textContent = `(${n} item${n === 1 ? '' : 's'})`;
   $('[data-sum-fit]').hidden = !fitted.length;
   if (!deliver.length) $('[data-sum-ship]').closest('div').hidden = true;

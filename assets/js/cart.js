@@ -28,9 +28,9 @@
 
   const lineHTML = (i) => `<div class="cline" role="row" data-sku="${esc(i.sku)}">
       <div class="cline__prod" role="cell">
-        <a href="${esc(i.url || '#')}" class="cline__img"><img src="${esc(i.img)}" alt="" width="120" height="120"></a>
+        <a href="${esc(i.url || 'product.html')}" class="cline__img"><img src="${esc(i.img)}" alt="" width="120" height="120"></a>
         <div class="cline__info">
-          <a href="${esc(i.url || '#')}" class="cline__name">${esc(i.name)}</a>
+          <a href="${esc(i.url || 'product.html')}" class="cline__name">${esc(i.name)}</a>
           <span class="cline__sku">SKU: ${esc(i.sku)}</span>
           ${i.meta ? `<span class="cline__meta">${esc(i.meta)}</span>` : ''}
           <div class="cline__acts"><button type="button" data-c-save>${icon('i-heart')}Save for later</button><button type="button" data-c-rm>${icon('i-trash')}Remove</button></div>
@@ -42,8 +42,8 @@
     </div>`;
 
   const sugHTML = (s) => `<article class="pcard"><div class="pcard__top"><span></span><button class="wish" aria-label="Save ${esc(s.name)}">${icon('i-heart')}</button></div>
-      <a href="#" class="pcard__media"><img src="${esc(s.img)}" alt="" loading="lazy" width="600" height="600"></a>
-      <div class="pcard__body"><h3><a href="#">${esc(s.name)}</a></h3><span class="sku">SKU: ${esc(s.sku)}</span>
+      <a href="product.html" class="pcard__media"><img src="${esc(s.img)}" alt="" loading="lazy" width="600" height="600"></a>
+      <div class="pcard__body"><h3><a href="product.html">${esc(s.name)}</a></h3><span class="sku">SKU: ${esc(s.sku)}</span>
       <div class="pcard__foot"><span class="price"><b>${money(s.price)}</b></span><button type="button" class="padd" data-c-add="${esc(s.sku)}" aria-label="Add ${esc(s.name)} to cart">${icon('i-plus')}</button></div></div></article>`;
 
   const render = (items) => {

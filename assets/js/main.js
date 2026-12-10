@@ -42,8 +42,8 @@
       : `<span class="price"><b>${money(p.price)}</b></span>`;
     return `<article class="pcard" data-cat="${p.cat}">
       <div class="pcard__top">${badge}<button class="wish" aria-label="Save"><svg class="icon"><use href="#i-heart"/></svg></button></div>
-      <a href="#" class="pcard__media">${media}</a>
-      <div class="pcard__body"><h3><a href="#">${esc(p.name)}</a></h3><span class="sku">SKU: ${esc(p.sku)}</span>
+      <a href="product.html" class="pcard__media">${media}</a>
+      <div class="pcard__body"><h3><a href="product.html">${esc(p.name)}</a></h3><span class="sku">SKU: ${esc(p.sku)}</span>
         <div class="pcard__foot">${price}</div></div>
     </article>`;
   }).join('');
@@ -67,7 +67,7 @@
   if (fst) {
     const N = FEATURED.length, pad2 = (n) => String(n).padStart(2, '0');
     fst.innerHTML = FEATURED.map((p, i) => `<article class="fsc" aria-roledescription="slide" aria-label="${i + 1} of ${N}">
-      <a href="#" class="fsc__media" tabindex="-1"><img src="assets/img/products/${p.img}.webp" alt="${esc(p.name)} ${esc(p.sub)}" loading="lazy"></a>
+      <a href="product.html" class="fsc__media" tabindex="-1"><img src="assets/img/products/${p.img}.webp" alt="${esc(p.name)} ${esc(p.sub)}" loading="lazy"></a>
       <div class="fsc__info">
         <span class="fsc__cat">${esc(p.cat)}</span>
         <h3 class="fsc__name">${esc(p.name)}</h3>
@@ -75,7 +75,7 @@
         <ul class="fsc__tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         <p class="fsc__desc">${esc(p.desc)}</p>
         <div class="fsc__foot">
-          <a href="#" class="btn btn--ink"><span>Explore</span><i><svg class="icon"><use href="#i-arrow"/></svg></i></a>
+          <a href="product.html" class="btn btn--ink"><span>Explore</span><i><svg class="icon"><use href="#i-arrow"/></svg></i></a>
           <span class="fsc__price"><b>${money(p.price)}</b>${p.rrp ? `<s>${money(p.rrp)}</s>` : ''}</span>
         </div>
         <span class="fsc__num" aria-hidden="true">${i + 1}</span>
@@ -126,7 +126,7 @@
   let lastY = scrollY;
   const onScroll = () => {
     const y = scrollY;
-    const lightTop = document.body.hasAttribute('data-light-top'); /* pages with a light hero keep the white header */
+    const lightTop = document.body.hasAttribute('data-light-top') || sPanel.classList.contains('open'); /* light hero pages, or an open search, keep the white header */
     header.classList.toggle('solid', y > 40 || lightTop);
     header.classList.toggle('at-top', lightTop && y <= 40);
     const open = header.matches(':hover, :focus-within') || sPanel.classList.contains('open');
@@ -137,7 +137,10 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* Search */
-  sBtn.addEventListener('click', () => { const o = sPanel.classList.toggle('open'); sBtn.setAttribute('aria-expanded', o); header.classList.add('solid'); if (o) $('input', sPanel).focus(); else onScroll(); });
+  sBtn.addEventListener('click', () => { const o = sPanel.classList.toggle('open'); sBtn.setAttribute('aria-expanded', o); header.classList.add('solid'); onScroll(); if (o) $('input', sPanel).focus(); });
+
+  /* Placeholder links (pages outside the prototype) should not jump to the top */
+  document.addEventListener('click', (e) => { const l = e.target.closest('a[href="#"]'); if (l) e.preventDefault(); });
 
   /* Search hint: types "Search protection", erases, then "Search bull bars", "Search suspension"… */
   const sHint = $('span', sBtn), sInput = $('input', sPanel);
@@ -153,7 +156,7 @@
     } else {
       let wi = 0, ci = 0, del = false;
       const tick = () => {
-        if (paused()) { setTimeout(tick, 500); return; }
+        if (paused()) { if (sInput) sInput.placeholder = `Search ${WORDS[wi]}`; setTimeout(tick, 500); return; }
         const word = WORDS[wi];
         if (!del) {
           ci++; setText(word.slice(0, ci));
@@ -167,6 +170,90 @@
       };
       setTimeout(tick, 900);
     }
+  }
+
+
+  /* Search suggestions: categories on the left, matching products on the right (like the live site) */
+  const sForm = $('form', sPanel), sTags = $('.search__tags', sPanel);
+  if (sForm && sInput) {
+    const OB = 'TJM OUTBACK BULL BAR BLACK STEEL';
+    const ob = (sku, fit, price) => ({ name: OB, fit, sku, price, img: `assets/img/products/outback/${sku.toLowerCase()}.webp` });
+    const SP = [
+      ob('070ST13N87R', 'Toyota HiLux', 2900), ob('070SB13A87J', 'Toyota HiLux', 1700), ob('070ST13N88P', 'Toyota Prado 250', 2900),
+      ob('070SB13N21Y', 'Ford Ranger', 2900), ob('070SB13A82D', 'Toyota LandCruiser 300', 3401), ob('070ST13N10T', 'Nissan Navara', 2900),
+      ob('070ST13A50T', 'Mitsubishi Triton', 2900), ob('070SB13N46I', 'Mazda BT-50', 2900), ob('070SB13N83X', 'Volkswagen Amarok', 2900),
+      ob('070ST13N57X', 'Suzuki Jimny', 1650), ob('070SB13A13Y', 'Nissan Patrol Y62', 2900), ob('070ST13N90A', 'Toyota Tundra', 2900),
+      ob('070SB13L88I', 'Toyota Prado', 2301), ob('070SB13N52U', 'Mitsubishi Pajero', 2301), ob('070SB13N87N', 'Toyota Fortuner', 2900),
+      { name: 'TJM VENTURER BULL BAR BLACK STEEL', sku: '070ST24N69G', price: 1500, img: 'assets/img/products/venturer-bullbar.webp' },
+      { name: 'TJM ROCK SLIDER STEEL TEX BLACK', sku: '735STRSA69G', price: 999, img: 'assets/img/products/rock-slider.webp' },
+      { name: 'TJM REAR PROTECTION STEP TOWBAR BLACK STEEL 63MM TUBE', sku: '081SBRBA10S', price: 999, img: 'assets/img/products/rear-step-towbar.webp' },
+      { name: 'TJM SEEKER SERIES 180 DRIVING LIGHT GEN 2 (PAIR)', sku: '033LIGHTRND180G2', price: 529, img: 'assets/img/products/pdp/seeker-180.webp' },
+      { name: 'TJM SEEKER SERIES 230 DRIVING LIGHT GEN 2 INC HARNESS (PAIR)', sku: '033LIGHTRND230G2', price: 749, img: 'assets/img/products/pdp/seeker-230.webp' },
+      { name: 'TJM DRIVING LIGHT 8.5" (PAIR)', sku: '035TJMDL8', price: 659, img: 'assets/img/products/pdp/driving-light-85.webp' },
+      { name: 'TJM MERIDIAN DRIVING LIGHTS 7" KIT', sku: '033MERIDIAN7K', price: 899, img: 'assets/img/products/meridian-7.webp' },
+      { name: 'TJM TORQ WINCH 9500LB WITH YELLOW SYNTHETIC ROPE', sku: '947TJMTQ95DAB', price: 1199, img: 'assets/img/products/pdp/torq-yellow.webp' },
+      { name: 'TJM TORQ WINCH 9500LB WITH BLACK SYNTHETIC ROPE', sku: '947TQBK95DAB', price: 1199, img: 'assets/img/products/pdp/torq-black.webp' },
+      { name: 'TJM FRONT TO REAR PARKER/INDICATOR WIRING LOOM', sku: '076WLKIT65M', price: 80, img: 'assets/img/products/pdp/loom-front-rear.webp' },
+      { name: 'TJM PARKER/INDICATOR WIRING LOOM', sku: '076WLKIT082', price: 150, img: 'assets/img/products/pdp/loom-parker.webp' },
+      { name: 'TJM PRO SERIES TWIN AIR COMPRESSOR', sku: '160TJMCOMPTWIN', price: 799, img: 'assets/img/products/compressor-twin.webp' },
+      { name: 'TJM PORTABLE AIR COMPRESSOR', sku: '160TJMCOMPPORT', price: 449, img: 'assets/img/products/compressor-portable.webp' },
+      { name: 'TJM 11T SNATCH STRAP KIT', sku: '211SNATCHKIT11', price: 189, img: 'assets/img/products/snatch-kit.webp' },
+      { name: 'TJM RECOVERY KINETIC ROPE 13000KG', sku: '211KINROPE13', price: 269, img: 'assets/img/products/kinetic-rope.webp' },
+      { name: 'TJM ALLORA ALUMINIUM ROOF TOP TENT', sku: '350ALLORA', price: 2999, img: 'assets/img/products/allora-rtt.webp' },
+      { name: 'TJM WINDORAH SOFT SHELL ROOF TOP TENT', sku: '350WINDORAH', price: 2499, img: 'assets/img/products/windorah-rtt.webp' },
+    ];
+    /* category + sub-category terms, read from the mega menu so they stay in step with it */
+    const TERMS = [];
+    $$('[data-mega-cats] [data-subs]').forEach((a) => {
+      const cat = $('span', a).textContent.trim();
+      TERMS.push({ t: cat, href: a.getAttribute('href') || 'protection.html', cat: true });
+      a.dataset.subs.split('|').forEach((s) => TERMS.push({ t: s.replace(/&amp;/g, '&'), href: 'outback.html', in: cat }));
+    });
+    ['Bull Bar Kits', 'Bull Bar Electrical Parts', 'Bull Bar Fitting'].forEach((t) => TERMS.push({ t, href: 'outback.html', in: 'Protection' }));
+
+    const box = document.createElement('div');
+    box.className = 'sres'; box.hidden = true; box.setAttribute('aria-live', 'polite');
+    sTags.after(box);
+    const words = (q) => q.toLowerCase().split(/\s+/).filter(Boolean);
+    const mark = (text, ws) => {
+      const re = new RegExp(`(${ws.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+      return text.split(re).map((part, i) => (i % 2 ? `<b>${esc(part)}</b>` : esc(part))).join('');
+    };
+    const render = () => {
+      const q = sInput.value.trim(), ws = words(q);
+      const on = q.length >= 2;
+      box.hidden = !on; sTags.hidden = on;
+      if (!on) return;
+      const has = (s) => ws.every((w) => s.toLowerCase().includes(w));
+      const terms = TERMS.filter((x) => has(x.t))
+        .sort((a, b) => (b.t.toLowerCase().startsWith(ws[0]) - a.t.toLowerCase().startsWith(ws[0])) || (b.cat ? 1 : 0) - (a.cat ? 1 : 0) || a.t.length - b.t.length)
+        .filter((x, i, arr) => arr.findIndex((y) => y.t.toLowerCase() === x.t.toLowerCase()) === i).slice(0, 7);
+      const prods = SP.filter((p) => has(`${p.name} ${p.fit || ''} ${p.sku}`));
+      if (!terms.length && !prods.length) {
+        box.innerHTML = `<p class="sres__none">No results for “${esc(q)}”. Try <button type="button" data-q="bull bar">bull bar</button>, <button type="button" data-q="winch">winch</button> or <button type="button" data-q="driving light">driving light</button>.</p>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="sres__terms">
+          <span class="sres__lbl">Suggestions</span>
+          ${terms.length ? `<ul>${terms.map((x) => `<li><a href="${x.href}"><span>${mark(x.t, ws)}</span>${x.in ? `<small>in ${esc(x.in)}</small>` : ''}</a></li>`).join('')}</ul>` : '<p class="sres__empty">No category matches</p>'}
+        </div>
+        <div class="sres__prods">
+          <span class="sres__lbl">Products <em>${prods.length}</em></span>
+          ${prods.length ? `<ul>${prods.slice(0, 6).map((p) => `<li><a href="product.html" class="sres__p">
+            <img src="${p.img}" alt="" loading="lazy" width="96" height="72">
+            <span class="sres__name"><span>${mark(p.name, ws)}</span>${p.fit ? `<small>Fits ${mark(p.fit, ws)}</small>` : ''}</span>
+            <span class="sres__meta"><b>${money(p.price)}</b><span>${mark(p.sku, ws)}</span></span>
+          </a></li>`).join('')}</ul>
+          <a href="outback.html" class="sres__all">View all ${prods.length} result${prods.length === 1 ? '' : 's'} for “${esc(q)}” <svg class="icon"><use href="#i-arrow"/></svg></a>` : '<p class="sres__empty">No products match. Try a shorter word.</p>'}
+        </div>`;
+    };
+    sInput.addEventListener('input', render);
+    box.addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b) { sInput.value = b.dataset.q; render(); sInput.focus(); } });
+    sForm.removeAttribute('onsubmit');
+    sForm.addEventListener('submit', (e) => { e.preventDefault(); if (sInput.value.trim()) location.href = 'outback.html'; });
+    /* trending tags fill the box instead of leaving the page straight away */
+    $$('a', sTags).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); sInput.value = a.textContent.trim(); render(); sInput.focus(); }));
   }
 
   /* Drawer */
@@ -217,8 +304,9 @@
     $$('[data-mega-cats] a').forEach((x) => x.classList.toggle('on', x === a));
     const name = a.textContent.trim();
     $('[data-mega-title]').textContent = name;
-    $('[data-mega-subs]').innerHTML = a.dataset.subs.split('|').map((s) => `<li><a href="#">${s}</a></li>`).join('');
+    $('[data-mega-subs]').innerHTML = a.dataset.subs.split('|').map((s) => `<li><a href="outback.html">${s}</a></li>`).join('');
     $('[data-mega-all]').firstChild.textContent = `Shop all ${name} `;
+    $('[data-mega-all]').href = a.getAttribute('href') || 'protection.html';
     megaImg.classList.add('swap');
     setTimeout(() => { megaImg.src = `assets/img/cat/${a.dataset.img}.webp`; megaImg.classList.remove('swap'); }, 160);
   };
@@ -469,9 +557,9 @@
     let lastFocus = null;
 
     const lineHTML = (i, k) => `<li class="mline" data-k="${k}">
-        <a href="${esc(i.url || '#')}" class="mline__img"><img src="${esc(i.img)}" alt="" width="88" height="88"></a>
+        <a href="${esc(i.url || 'product.html')}" class="mline__img"><img src="${esc(i.img)}" alt="" width="88" height="88"></a>
         <div class="mline__info">
-          <a href="${esc(i.url || '#')}" class="mline__name">${esc(i.name)}</a>
+          <a href="${esc(i.url || 'product.html')}" class="mline__name">${esc(i.name)}</a>
           <span class="mline__sku">SKU: ${esc(i.sku)}</span>
           ${i.meta ? `<span class="mline__meta">${esc(i.meta)}</span>` : ''}
           <div class="mline__row">

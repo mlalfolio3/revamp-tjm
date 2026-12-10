@@ -14,7 +14,7 @@
   const n = items.reduce((s, i) => s + i.qty, 0), sub = items.reduce((s, i) => s + i.qty * i.price, 0);
   const list = $('[data-sum-list]');
   list.innerHTML = items.length
-    ? items.map((i) => `<li><span class="cosum__img"><img src="${esc(i.img)}" alt="" width="64" height="64">${i.qty > 1 ? `<em>${i.qty}</em>` : ''}</span><span><span class="cosum__name">${esc(i.name)}</span>${i.meta ? `<span class="cosum__meta">${esc(i.meta)}</span>` : `<span class="cosum__meta">Qty ${i.qty}</span>`}</span><b class="cosum__price">${money(i.price * i.qty)}</b></li>`).join('')
+    ? items.map((i) => `<li><span class="cosum__img"><img src="${esc(i.img)}" alt="" width="64" height="64"></span><span><span class="cosum__name">${esc(i.name)}</span><span class="cosum__meta">Qty ${i.qty}</span>${i.meta ? `<span class="cosum__meta">${esc(i.meta)}</span>` : ''}</span><b class="cosum__price">${money(i.price * i.qty)}</b></li>`).join('')
     : '<li class="cosum__empty">Your cart is empty. <a href="protection.html">Shop protection</a></li>';
   $('[data-sum-sub]').textContent = money(sub);
   $('[data-sum-total]').textContent = $('[data-sum-total-top]').textContent = money(sub);

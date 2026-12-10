@@ -74,20 +74,19 @@
     const price = p.sale
       ? `<span class="price price--sale"><b>${money(p.price)}</b><s>${money(p.rrp)}</s><em>${money(p.rrp - p.price)} off RRP</em></span>`
       : `<span class="price"><b>${money(p.price)}</b></span>`;
-    const url = p.sku === '070ST13N87R' ? 'product.html' : '#';
+    const url = 'product.html';
     return `<article class="pcard lcard">
-      <div class="pcard__top"><span></span><button class="wish" aria-label="Save Outback bull bar for ${esc(veh)}" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button></div>
+      <div class="pcard__top">${p.sale ? '<span class="pbadge">Sale</span>' : '<span></span>'}<button class="wish" aria-label="Save Outback bull bar for ${esc(veh)}" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button></div>
       <a href="${url}" class="pcard__media"><img src="assets/img/products/outback/${p.sku.toLowerCase()}.webp" alt="TJM Outback bull bar fitted to a ${esc(veh)}" loading="lazy" width="600" height="600"></a>
       <div class="pcard__body">
-        <span class="lcard__fit${st.fit ? ' is-match' : ''}"><svg class="icon"><use href="#i-check"/></svg>Suits ${esc(veh)}</span>
         <h3><a href="${url}">${esc(p.name)}</a></h3>
         <span class="sku">SKU: ${esc(p.sku)}</span>
         <p class="lcard__desc">All-steel construction designed to thrive in extreme conditions. Genuine TJM Outback bar for the ${esc(veh)}.</p>
-        <div class="pcard__foot">${price}<a href="${url}" class="lcard__go" aria-label="View details"><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+        <div class="pcard__foot">${price}</div>
       </div>
     </article>`;
   };
-  const promo = `<a href="#" class="lpromo">
+  const promo = `<a href="index.html#quote" class="lpromo">
       <span class="eyebrow eyebrow--ink">Quick Quote</span>
       <b class="display">Not sure which bull bar is right for your vehicle?</b>
       <span class="lpromo__txt">A TJM 4x4 specialist will help you choose.</span>
