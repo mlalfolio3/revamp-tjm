@@ -143,7 +143,7 @@
   const sHint = $('span', sBtn), sInput = $('input', sPanel);
   if (sHint) {
     const WORDS = ['protection', 'bull bars', 'suspension', 'canopies', 'driving lights', 'winches', 'snorkels', 'rooftop tents'];
-    sHint.innerHTML = 'Search <b class="hsearch__w"></b><i class="hsearch__caret" aria-hidden="true"></i>';
+    sHint.innerHTML = '<b class="hsearch__w"></b><i class="hsearch__caret" aria-hidden="true"></i>';
     const w = $('.hsearch__w', sHint);
     const setText = (t) => { w.textContent = t; if (sInput) sInput.placeholder = `Search ${t || WORDS[0]}`; };
     const paused = () => document.hidden || sPanel.classList.contains('open');
