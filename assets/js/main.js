@@ -575,7 +575,7 @@
         if (go.disabled) return;
         try { localStorage.setItem('tjm-quote-vehicle', JSON.stringify({ make: sMk.value, model: sMd.value, series: sSe.value })); } catch (err) { /* ignore */ }
         closeAll();
-        location.href = $('#quote') ? '#quote' : 'index.html#quote';
+        location.href = 'quick-quote.html?step=parts';
       });
     }
   }
