@@ -1472,8 +1472,8 @@ h1, h2, h3, h4, p, figure, blockquote, dl { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .vfield.is-next::after { animation: none; } }
 
 /* Finder: fixed-size Find button (summary text no longer changes its width) */
-.vbar { grid-template-columns: repeat(3, minmax(0, 1fr)) 182px; }
+.vbar { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
 .vfind .vbar__go { width: 100%; min-width: 0; justify-content: space-between; padding-left: 22px; font-size: 18px; }
 .vbar__go > span { min-width: 0; flex: 1; }
-.vbar__sum { max-width: 100%; }
+.vbar__sum { width: 0; min-width: 100%; max-width: none; } /* takes the label's width, never widens the button */
 @media (max-width: 820px) { .vbar { grid-template-columns: 1fr; } }
