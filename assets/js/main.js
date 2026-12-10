@@ -310,6 +310,10 @@
     megaImg.classList.add('swap');
     setTimeout(() => { megaImg.src = `assets/img/cat/${a.dataset.img}.webp`; megaImg.classList.remove('swap'); }, 160);
   };
+  /* Mega: small hint under the category label */
+  const megaLbl = $('.mega__catlbl'); if (megaLbl) megaLbl.insertAdjacentHTML('afterend', '<span class="mega__hint">Hover a category to see its range</span>');
+  /* Mega: "Shop all" sits under the category image on the right */
+  const megaAll = $('[data-mega-all]'), megaShot = $('.mega__shot'); if (megaAll && megaShot) megaShot.appendChild(megaAll);
   $$('[data-mega-cats] a').forEach((a) => { a.addEventListener('mouseenter', () => showCat(a)); a.addEventListener('focus', () => showCat(a)); });
   showCat($('[data-mega-cats] a'));
 
@@ -775,4 +779,5 @@
     const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -10% 0px' });
     $$('.rv').forEach((el) => io.observe(el));
   } else $$('.rv').forEach((el) => el.classList.add('in'));
+
 })();

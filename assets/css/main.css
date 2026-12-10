@@ -1587,3 +1587,35 @@ h1, h2, h3, h4, p, figure, blockquote, dl { margin: 0; }
 .hacc__links a { display: flex; align-items: center; gap: 10px; padding: 8px 2px; font-size: 14px; color: #3d3b37; }
 .hacc__links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .hacc__links .icon { width: 17px; height: 17px; flex: none; }
+
+/* ===== Mega menu: v2 left column (grey list, hint, white active row) ===== */
+.mega__cats { padding: 20px 14px 16px; gap: 1px; background: var(--surface); }
+.mega__catlbl { padding: 0 12px 4px; color: #77746d; }
+.mega__hint { display: block; padding: 0 12px 12px; font-size: 12.5px; color: #9a978f; }
+.mega__cats a { min-height: 38px; padding: 3px 12px 3px 6px; background: transparent; }
+.mega__cats a img, .mega__cats a.on img, .mega__cats a:hover img { width: 32px; height: 32px; mix-blend-mode: multiply; }
+.mega__cats a:hover { background: rgba(255, 255, 255, .7); }
+.mega__cats a.on { background: #fff; box-shadow: 0 1px 0 var(--line); }
+.mega__cats a::before { left: 0; top: 6px; bottom: 6px; }
+/* Mega: stronger "Shop by category" label */
+.mega__catlbl { display: flex; align-items: center; gap: 10px; padding: 2px 12px 6px; font: 700 22px/1 var(--display); letter-spacing: .03em; text-transform: uppercase; color: var(--ink); }
+.mega__catlbl::before { content: ""; width: 12px; height: 12px; flex: none; background: var(--yellow); border-radius: 0 6px 0 3px; }
+.mega__hint { padding: 0 12px 14px 34px; font-size: 13px; color: #77746d; }
+/* Mega: "Shop all" button joined to the bottom of the category image */
+.mega__shot { position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; place-items: initial; }
+.mega__shot img { align-self: center; margin: auto 0; }
+.mega__shot .mega__all { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 50px; padding: 0 18px; background: var(--ink); color: #fff; font: 700 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; box-shadow: none; transition: background .2s, color .2s; }
+.mega__shot .mega__all .icon { width: 16px; color: var(--yellow); transition: transform .3s var(--ease), color .2s; }
+.mega__shot .mega__all:hover { background: var(--yellow); color: var(--ink); }
+.mega__shot .mega__all:hover .icon { color: var(--ink); transform: translateX(4px); }
+/* Mega: category image on the same light grey gradient as the range cards (protection .bbar__media) */
+.mega__shot { background: radial-gradient(55% 22% at 50% 66%, rgba(12, 12, 13, .1), transparent 70%), linear-gradient(180deg, #fff 0%, #f4f3ef 100%); box-shadow: inset 0 0 0 1px var(--line); }
+.mega__visual .mega__shot img { mix-blend-mode: multiply; }
+/* Secondary button: outline, fills ink on hover */
+.btn--line { --bg: transparent; --fg: var(--ink); --ib: var(--ink); --if: var(--yellow); --stripe: rgba(12, 12, 13, .06); border: 1.5px solid var(--ink); }
+.btn--line:hover { --bg: var(--ink); --fg: #fff; --ib: var(--yellow); --if: var(--ink); background: var(--ink); color: #fff; }
+.btn--line:hover > i { background: var(--yellow); color: var(--ink); }
+.btn--line > i { margin: -1.5px -1.5px -1.5px auto; }
+/* Shop by category: centred heading */
+.index .sec__head { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+.index .sec__head .eyebrow { justify-content: center; }
