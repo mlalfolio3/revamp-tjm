@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJM — Concept C · Adventure Editorial</title>
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Barlow+Condensed:wght@600;700&family=Sarabun:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="usr" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l-1 14H5L4 7Z"/><path d="M9 10V5a3 3 0 0 1 6 0v5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<div class="ann"><p>Free click &amp; collect from TJM stores Australia-wide <span>·</span> Afterpay &amp; Zip available</p></div>
+
+<header class="hd">
+  <nav class="hd__nav hd__nav--l" aria-label="Shop">
+    <a href="#range">Shop</a><a href="#finder">Vehicles</a><a href="#builds">Builds</a><a href="#stories">Stories</a>
+  </nav>
+  <a href="#" class="hd__logo" aria-label="TJM home"><img src="../assets/img/logo.svg" alt="TJM" width="100" height="56"></a>
+  <nav class="hd__nav hd__nav--r" aria-label="Account">
+    <a href="#dealer">Find a dealer</a>
+    <button class="ic" aria-label="Search"><svg><use href="#srch"/></svg></button>
+    <a class="ic" href="#" aria-label="Account"><svg><use href="#usr"/></svg></a>
+    <a class="ic" href="#" aria-label="Cart"><svg><use href="#bag"/></svg></a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <img src="../assets/img/shark6.webp" alt="BYD Shark 6 fitted with TJM gear on a red dirt outback road" fetchpriority="high">
+    <div class="hero__copy">
+      <p class="kicker">The Outback Edition</p>
+      <h1>Go the <em>long</em> way round.</h1>
+      <p class="hero__lede">Gear engineered in Australia for the roads that don’t show up on maps — and the people who drive them.</p>
+      <div class="hero__cta"><a href="#range" class="btn">Explore the range <svg><use href="#arr"/></svg></a><a href="#builds" class="lnk">See the builds</a></div>
+    </div>
+    <p class="hero__cap">BYD Shark 6 · TJM protection &amp; lighting</p>
+  </section>
+
+  <!-- FINDER -->
+  <section class="finder" id="finder">
+    <form class="finder__card" data-finder>
+      <p class="finder__say">I drive a</p>
+      <label class="sel"><span class="vh">Make</span><select id="mk"><option value="">make</option></select><svg><use href="#chev"/></svg></label>
+      <label class="sel"><span class="vh">Model</span><select id="md" disabled><option value="">model</option></select><svg><use href="#chev"/></svg></label>
+      <label class="sel"><span class="vh">Year</span><select id="yr" disabled><option value="">year</option></select><svg><use href="#chev"/></svg></label>
+      <button class="btn btn--olive" type="submit">Find my gear <svg><use href="#arr"/></svg></button>
+      <p class="finder__out" data-out aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- STORY -->
+  <section class="story">
+    <div class="story__txt">
+      <p class="kicker">Our story</p>
+      <p class="story__big">We don’t design accessories in a studio. We design them <em>out there</em> — on corrugations, creek crossings and thousand-kilometre days — then we fit them ourselves.</p>
+      <a href="#" class="lnk">Read the TJM story <svg><use href="#arr"/></svg></a>
+    </div>
+    <figure class="story__a"><img src="../assets/img/hilux.webp" alt="HiLux with awning set up at a bush camp at sunset" loading="lazy"></figure>
+    <figure class="story__b"><img src="../assets/img/navara-anatomy.webp" alt="Navara with TJM bull bar climbing a rocky track" loading="lazy"><figcaption>Every product is proven on Australian tracks before it reaches the shelf.</figcaption></figure>
+  </section>
+
+  <!-- CATEGORIES: editorial index -->
+  <section class="range" id="range">
+    <header class="sh"><p class="kicker">The range</p><h2>Everything for the <em>trip ahead.</em></h2></header>
+    <div class="range__grid">
+      <ul class="range__list" data-range>
+        <li><a href="#" data-img="protection" class="on">Protection <small>Bull bars · Rear bars · Sliders</small></a></li>
+        <li><a href="#" data-img="suspension">Suspension <small>XGS · Coils · Leaf packs</small></a></li>
+        <li><a href="#" data-img="lighting">Lighting <small>Driving lights · Light bars</small></a></li>
+        <li><a href="#" data-img="recovery">Recovery <small>Winches · Straps · Boards</small></a></li>
+        <li><a href="#" data-img="camping">Camping <small>Rooftop tents · Awnings · Swags</small></a></li>
+        <li><a href="#" data-img="canopies">Canopies &amp; trays <small>Canopies · Trays · Ute lids</small></a></li>
+        <li><a href="#" data-img="air-tyre">Air &amp; tyre <small>Compressors · Deflators</small></a></li>
+        <li><a href="#" data-img="power">Power <small>Batteries · Solar · Inverters</small></a></li>
+      </ul>
+      <figure class="range__fig"><img src="../assets/img/cat/protection.webp" alt="" data-range-img><figcaption data-range-cap>Protection</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- FEATURED: the kit -->
+  <section class="kit">
+    <header class="sh sh--row"><div><p class="kicker">The kit</p><h2>Packed for the <em>Cape.</em></h2></div><p class="sh__aside">Our team’s pick for a fortnight north of Cooktown — tested, fitted and ready to ship.</p></header>
+    <div class="kit__grid">
+      <article class="kit__hero">
+        <img src="../assets/img/products/allora-rtt.webp" alt="TJM Allora aluminium roof top tent" loading="lazy">
+        <div><p class="kicker">Editor’s pick</p><h3>Allora aluminium rooftop tent</h3><p>Opens in under a minute, sleeps two, and shrugs off a tropical downpour.</p><p class="price">$2,999</p><a href="#" class="btn btn--ink">Shop now <svg><use href="#arr"/></svg></a></div>
+      </article>
+      <a href="#" class="kit__item kit__item--wide"><img src="../assets/img/products/compressor-twin.webp" alt="" loading="lazy"><span>Pro Series twin compressor<b>$799</b></span></a>
+      <a href="#" class="kit__item"><img src="../assets/img/products/snatch-kit.webp" alt="" loading="lazy"><span>11T snatch strap kit</span><b>$189 <s>$229</s></b></a>
+      <a href="#" class="kit__item"><img src="../assets/img/products/seeker-180.webp" alt="" loading="lazy"><span>Seeker 180 driving lights</span><b>$449 <s>$549</s></b></a>
+    </div>
+  </section>
+
+  <!-- BUILDS: asymmetric collage -->
+  <section class="builds" id="builds">
+    <header class="sh sh--light"><p class="kicker">Field notes</p><h2>Three builds, <em>three journeys.</em></h2></header>
+    <div class="builds__grid">
+      <a href="#" class="bld bld--a"><img src="../assets/img/crew.webp" alt="LandCruiser 70 towing an off-road caravan" loading="lazy"><span class="bld__cap"><small>LandCruiser 70 · Touring</small><b>The van-towing tourer</b></span></a>
+      <a href="#" class="bld bld--b"><img src="../assets/img/prado.webp" alt="Two Prados in green hills" loading="lazy"><span class="bld__cap"><small>Prado 250 · Family</small><b>Two-up, two kids, one Prado</b></span></a>
+      <a href="#" class="bld bld--c"><img src="../assets/img/roofrack.webp" alt="Prado with roof rack and bike on a forest track" loading="lazy"><span class="bld__cap"><small>Prado · Weekender</small><b>Bikes on top, mud below</b></span></a>
+    </div>
+  </section>
+
+  <!-- PRODUCT HIGHLIGHT -->
+  <section class="spot">
+    <figure class="spot__img"><img src="../assets/img/meridian.webp" alt="Ford Ranger with TJM Meridian lights in grassland at dusk" loading="lazy"></figure>
+    <div class="spot__txt">
+      <p class="kicker">New release</p>
+      <h2>Meridian. <em>Light that reads the road.</em></h2>
+      <blockquote>Precision in every shadow. Power in every beam. A new direction in driving lights, built for long nights on gravel.</blockquote>
+      <div class="spot__row"><a href="#" class="btn">Discover Meridian <svg><use href="#arr"/></svg></a><span class="price">From $899</span></div>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section class="stories" id="stories">
+    <header class="sh sh--row"><div><p class="kicker">Adventure stories</p><h2>Notes from the <em>dirt.</em></h2></div><a href="#" class="lnk">All stories <svg><use href="#arr"/></svg></a></header>
+    <div class="stories__grid">
+      <a href="#" class="st st--lg"><img src="../assets/img/hilux.webp" alt="" loading="lazy"><span><small>Travel · 8 min read</small><b>Sunset camps and slow mornings on the Old Telegraph Track</b></span></a>
+      <a href="#" class="st"><img src="../assets/img/crew.webp" alt="" loading="lazy"><span><small>Touring · 6 min read</small><b>What 20,000 km with a caravan taught us</b></span></a>
+      <a href="#" class="st"><img src="../assets/img/shark6.webp" alt="" loading="lazy"><span><small>First drive · 5 min read</small><b>The Shark 6 meets red dirt</b></span></a>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section class="guides">
+    <header class="sh"><p class="kicker">Workshop &amp; install guides</p><h2>Do it right, <em>the first time.</em></h2></header>
+    <ol class="guides__list">
+      <li><a href="#"><b>Choosing the right bull bar for airbags and sensors</b><span>Protection</span><span>7 min</span><svg><use href="#arr"/></svg></a></li>
+      <li><a href="#"><b>Setting tyre pressures for sand, gravel and highway</b><span>Air &amp; tyre</span><span>5 min</span><svg><use href="#arr"/></svg></a></li>
+      <li><a href="#"><b>How to plan a suspension upgrade for touring weight</b><span>Suspension</span><span>9 min</span><svg><use href="#arr"/></svg></a></li>
+      <li><a href="#"><b>A safe snatch recovery, step by step</b><span>Recovery</span><span>6 min</span><svg><use href="#arr"/></svg></a></li>
+    </ol>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="brands">
+    <p class="kicker">Also in store</p>
+    <div class="brands__row">
+      <img src="../assets/img/brands/xgs.webp" alt="XGS" loading="lazy"><img src="../assets/img/brands/torq.webp" alt="Torq Winch" loading="lazy"><img src="../assets/img/brands/yakima.webp" alt="Yakima" loading="lazy"><img src="../assets/img/brands/hema.webp" alt="Hema" loading="lazy"><img src="../assets/img/brands/narva.webp" alt="Narva" loading="lazy"><img src="../assets/img/brands/rhinorack.webp" alt="Rhino-Rack" loading="lazy"><img src="../assets/img/brands/gme.webp" alt="GME" loading="lazy"><img src="../assets/img/brands/uniden.webp" alt="Uniden" loading="lazy"><img src="../assets/img/brands/clearview.webp" alt="Clearview" loading="lazy">
+    </div>
+  </section>
+
+  <!-- DEALER -->
+  <section class="dealer" id="dealer">
+    <div class="dealer__txt">
+      <p class="kicker">Find a dealer</p>
+      <h2>Advice and fitting, <em>close to home.</em></h2>
+      <p>TJM stores and stockists across Australia — every one staffed by people who drive what they sell.</p>
+      <form class="dealer__form" onsubmit="return false"><label class="vh" for="pc">Postcode or suburb</label><input id="pc" placeholder="Postcode or suburb" inputmode="numeric"><button class="btn btn--sand" type="submit">Search <svg><use href="#arr"/></svg></button></form>
+    </div>
+    <img class="dealer__map" src="../assets/img/au-dots.svg" alt="" loading="lazy">
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="ft__news">
+    <h2>Stories, launches and <em>trip notes</em> — once a month.</h2>
+    <form class="ft__form" onsubmit="return false"><label class="vh" for="em">Email</label><input id="em" type="email" placeholder="Your email address"><button class="btn" type="submit">Subscribe <svg><use href="#arr"/></svg></button></form>
+  </div>
+  <div class="ft__cols">
+    <div><img src="../assets/img/logo.svg" alt="TJM" width="90" height="50"><p>4x4 accessories, fitting and advice from TJM stores and stockists across Australia.</p></div>
+    <nav><b>Shop</b><a href="#">Protection</a><a href="#">Suspension</a><a href="#">Lighting</a><a href="#">Camping</a></nav>
+    <nav><b>Explore</b><a href="#">Builds</a><a href="#">Stories</a><a href="#">Install guides</a><a href="#">Club TJM</a></nav>
+    <nav><b>Help</b><a href="#">Find a dealer</a><a href="#">Delivery</a><a href="#">Returns</a><a href="#">Warranty</a></nav>
+  </div>
+  <p class="ft__legal">© TJM 4x4 — Concept C preview · Sample content</p>
+</footer>
+
+<script>
+(() => {
+  const V = { BYD: ['Shark 6'], Ford: ['Ranger', 'Everest'], Isuzu: ['D-Max', 'MU-X'], Mazda: ['BT-50'], Mitsubishi: ['Triton'], Nissan: ['Navara'], Toyota: ['HiLux', 'LandCruiser 70', 'LandCruiser 300', 'Prado 250'] };
+  const $ = (s) => document.querySelector(s);
+  const mk = $('#mk'), md = $('#md'), yr = $('#yr');
+  const fill = (el, list, ph) => { el.innerHTML = `<option value="">${ph}</option>` + list.map((v) => `<option>${v}</option>`).join(''); el.disabled = !list.length; };
+  fill(mk, Object.keys(V), 'make');
+  mk.onchange = () => { fill(md, V[mk.value] || [], 'model'); fill(yr, [], 'year'); };
+  md.onchange = () => fill(yr, md.value ? Array.from({ length: 15 }, (_, i) => 2026 - i) : [], 'year');
+  $('[data-finder]').onsubmit = (e) => { e.preventDefault(); $('[data-out]').textContent = mk.value && md.value && yr.value ? `Showing gear for your ${yr.value} ${mk.value} ${md.value}.` : 'Choose a make, model and year.'; };
+  const img = $('[data-range-img]'), cap = $('[data-range-cap]');
+  document.querySelectorAll('[data-range] a').forEach((a) => a.addEventListener('mouseenter', () => {
+    document.querySelectorAll('[data-range] a').forEach((x) => x.classList.toggle('on', x === a));
+    img.src = `../assets/img/cat/${a.dataset.img}.webp`; cap.textContent = a.firstChild.textContent.trim();
+  }));
+})();
+</script>
+</body>
+</html>

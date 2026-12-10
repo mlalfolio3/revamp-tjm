@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJM — Concept D · Performance &amp; Engineering</title>
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="usr" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l-1 14H5L4 7Z"/><path d="M9 10V5a3 3 0 0 1 6 0v5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="chk" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="car" viewBox="0 0 24 24"><path d="M3 16v-3l2-5h11l3 5h2v3"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+</svg>
+
+<div class="ann"><span>Free click &amp; collect Australia-wide</span><span>Afterpay &amp; Zip</span><span>Fitted by TJM specialists</span></div>
+
+<header class="hd">
+  <div class="hd__bar">
+    <a href="#" class="hd__logo" aria-label="TJM home"><img src="../assets/img/logo.svg" alt="TJM" width="86" height="48"></a>
+    <form class="hd__search" role="search" onsubmit="return false"><svg><use href="#srch"/></svg><label class="vh" for="q">Search</label><input id="q" placeholder="Search parts, part numbers or vehicles"><kbd>/</kbd></form>
+    <a href="#fit" class="hd__garage"><svg><use href="#car"/></svg><span><small>My vehicle</small><b data-garage>Add vehicle</b></span></a>
+    <a class="ic" href="#dealer" aria-label="Find a dealer"><svg><use href="#pin"/></svg></a>
+    <a class="ic" href="#" aria-label="Account"><svg><use href="#usr"/></svg></a>
+    <a class="ic ic--cart" href="#" aria-label="Cart"><svg><use href="#bag"/></svg><i>0</i></a>
+  </div>
+  <nav class="hd__cats" aria-label="Categories">
+    <a href="#cats">Protection</a><a href="#cats">Suspension</a><a href="#cats">Lighting</a><a href="#cats">Recovery</a><a href="#cats">Canopies &amp; trays</a><a href="#cats">Camping</a><a href="#cats">Air &amp; tyre</a><a href="#cats">Power</a><a href="#guides">Install guides</a><a href="#" class="y">Deals</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero__txt">
+      <p class="tag">New · Meridian series</p>
+      <h1>Engineered<br>to fit.<br><span>Tested to last.</span></h1>
+      <p class="hero__lede">Every TJM part is designed for a specific vehicle, validated on Australian tracks and backed Australia-wide.</p>
+      <div class="hero__cta"><a href="#" class="btn">Shop Meridian <svg><use href="#arr"/></svg></a><a href="#compare" class="btn btn--line">Compare lights</a></div>
+    </div>
+    <figure class="hero__prod">
+      <img src="../assets/img/products/meridian-7.webp" alt="TJM Meridian 7 inch LED driving light kit" fetchpriority="high">
+      <span class="call call--1"><b>Combo beam</b>Spot + flood pattern</span>
+      <span class="call call--2"><b>Sealed housing</b>Dust &amp; water resistant</span>
+      <span class="call call--3"><b>Plug-in harness</b>Vehicle-specific kit</span>
+      <figcaption><span>Meridian 7" kit</span><span>From $899</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="fit" id="fit">
+    <div class="fit__head"><h2>Fitment finder</h2><p>Only see parts engineered for your vehicle.</p></div>
+    <form class="fit__form" data-finder>
+      <label><small>Make</small><select id="mk"><option value="">Select</option></select></label>
+      <label><small>Model</small><select id="md" disabled><option value="">Select</option></select></label>
+      <label><small>Year</small><select id="yr" disabled><option value="">Select</option></select></label>
+      <button class="btn" type="submit">Show compatible parts <svg><use href="#arr"/></svg></button>
+    </form>
+    <div class="fit__pop"><span>Popular</span><button type="button" data-q="Toyota|HiLux">HiLux</button><button type="button" data-q="Ford|Ranger">Ranger</button><button type="button" data-q="Toyota|Prado 250">Prado 250</button><button type="button" data-q="BYD|Shark 6">Shark 6</button><button type="button" data-q="Isuzu|D-Max">D-Max</button><button type="button" data-q="Toyota|LandCruiser 70">LC70</button></div>
+    <p class="fit__out" data-out aria-live="polite"></p>
+  </section>
+
+  <section class="sec" id="cats">
+    <header class="sh"><h2>Shop by system</h2><a href="#" class="more">All categories <svg><use href="#arr"/></svg></a></header>
+    <div class="cats">
+      <a href="#" class="cat"><img src="../assets/img/cat/protection.webp" alt="" loading="lazy"><b>Protection</b><small>Bull bars · Rear bars · Sliders</small></a>
+      <a href="#" class="cat"><img src="../assets/img/cat/suspension.webp" alt="" loading="lazy"><b>Suspension</b><small>XGS · Coils · Leaf springs</small></a>
+      <a href="#" class="cat"><img src="../assets/img/cat/lighting.webp" alt="" loading="lazy"><b>Lighting</b><small>Driving lights · Bars</small></a>
+      <a href="#" class="cat"><img src="../assets/img/cat/recovery.webp" alt="" loading="lazy"><b>Recovery</b><small>Winches · Straps · Boards</small></a>
+      <a href="#" class="cat"><img src="../assets/img/cat/canopies.webp" alt="" loading="lazy"><b>Canopies</b><small>Fibreglass · ABS · Modular</small></a>
+      <a href="#" class="cat"><img src="../assets/img/cat/camping.webp" alt="" loading="lazy"><b>Camping</b><small>Rooftop tents · Awnings</small></a>
+      <a href="#" class="cat"><img src="../assets/img/cat/air-tyre.webp" alt="" loading="lazy"><b>Air &amp; tyre</b><small>Compressors · Deflators</small></a>
+      <a href="#" class="cat"><img src="../assets/img/cat/power.webp" alt="" loading="lazy"><b>Power</b><small>Batteries · Solar</small></a>
+    </div>
+  </section>
+
+  <section class="sec sec--grey">
+    <header class="sh"><h2>Featured accessories</h2>
+      <div class="chips" data-chips><button class="on" data-c="all">All</button><button data-c="light">Lighting</button><button data-c="air">Air</button><button data-c="rec">Recovery</button><button data-c="camp">Camping</button></div>
+    </header>
+    <div class="prods">
+      <article class="pc" data-c="light"><span class="pc__fit"><svg><use href="#chk"/></svg>Fits most utes</span><img src="../assets/img/products/meridian-7.webp" alt="" loading="lazy"><h3>Meridian 7" driving light kit</h3><dl><dt>Beam</dt><dd>Combo</dd><dt>Mount</dt><dd>Bull bar</dd></dl><div class="pc__foot"><b>$899</b><label class="cmp"><input type="checkbox">Compare</label></div></article>
+      <article class="pc" data-c="light"><span class="pc__fit pc__fit--sale">Save $100</span><img src="../assets/img/products/seeker-180.webp" alt="" loading="lazy"><h3>Seeker 180 driving lights (pair)</h3><dl><dt>Beam</dt><dd>Spot</dd><dt>Size</dt><dd>180 mm</dd></dl><div class="pc__foot"><b>$449 <s>$549</s></b><label class="cmp"><input type="checkbox">Compare</label></div></article>
+      <article class="pc" data-c="air"><span class="pc__fit"><svg><use href="#chk"/></svg>Universal</span><img src="../assets/img/products/compressor-twin.webp" alt="" loading="lazy"><h3>Pro Series twin air compressor</h3><dl><dt>Motors</dt><dd>Twin</dd><dt>Supply</dt><dd>12V</dd></dl><div class="pc__foot"><b>$799</b><label class="cmp"><input type="checkbox">Compare</label></div></article>
+      <article class="pc" data-c="rec"><span class="pc__fit pc__fit--sale">Save $40</span><img src="../assets/img/products/snatch-kit.webp" alt="" loading="lazy"><h3>11T snatch strap recovery kit</h3><dl><dt>Rating</dt><dd>11,000 kg</dd><dt>Includes</dt><dd>Bag</dd></dl><div class="pc__foot"><b>$189 <s>$229</s></b><label class="cmp"><input type="checkbox">Compare</label></div></article>
+      <article class="pc" data-c="camp"><span class="pc__fit"><svg><use href="#chk"/></svg>Fits roof racks</span><img src="../assets/img/products/allora-rtt.webp" alt="" loading="lazy"><h3>Allora aluminium rooftop tent</h3><dl><dt>Shell</dt><dd>Aluminium</dd><dt>Sleeps</dt><dd>2</dd></dl><div class="pc__foot"><b>$2,999</b><label class="cmp"><input type="checkbox">Compare</label></div></article>
+      <article class="pc" data-c="air"><span class="pc__fit pc__fit--sale">Save $50</span><img src="../assets/img/products/compressor-portable.webp" alt="" loading="lazy"><h3>Portable air compressor</h3><dl><dt>Motors</dt><dd>Single</dd><dt>Case</dt><dd>Carry</dd></dl><div class="pc__foot"><b>$449 <s>$499</s></b><label class="cmp"><input type="checkbox">Compare</label></div></article>
+      <article class="pc" data-c="rec"><span class="pc__fit"><svg><use href="#chk"/></svg>Universal</span><img src="../assets/img/products/kinetic-rope.webp" alt="" loading="lazy"><h3>Kinetic recovery rope 13,000 kg</h3><dl><dt>Rating</dt><dd>13,000 kg</dd><dt>Type</dt><dd>Kinetic</dd></dl><div class="pc__foot"><b>$269</b><label class="cmp"><input type="checkbox">Compare</label></div></article>
+      <article class="pc" data-c="camp"><span class="pc__fit"><svg><use href="#chk"/></svg>Fits roof racks</span><img src="../assets/img/products/windorah-rtt.webp" alt="" loading="lazy"><h3>Windorah soft-shell rooftop tent</h3><dl><dt>Shell</dt><dd>Canvas</dd><dt>Annex</dt><dd>Ready</dd></dl><div class="pc__foot"><b>$2,499</b><label class="cmp"><input type="checkbox">Compare</label></div></article>
+    </div>
+    <div class="cmpbar" data-cmpbar><span data-cmpn>0 selected</span><a href="#compare" class="btn btn--sm">Compare now</a></div>
+  </section>
+
+  <section class="tech">
+    <div class="tech__img"><img src="../assets/img/navara-anatomy.webp" alt="Navara fitted with TJM bull bar, lights and snorkel" loading="lazy">
+      <span class="pt" style="left:30%;top:58%"><i></i>Bull bar</span><span class="pt" style="left:45%;top:38%"><i></i>Driving lights</span><span class="pt" style="left:58%;top:10%"><i></i>Antenna mount</span><span class="pt" style="left:62%;top:78%"><i></i>Suspension</span>
+    </div>
+    <div class="tech__txt">
+      <p class="tag tag--dark">Product highlight</p>
+      <h2>A system,<br>not a part.</h2>
+      <p>Bull bar, lighting, recovery points and suspension are engineered together — so every upgrade works with the next one.</p>
+      <ul class="specs"><li><span>Airbag compatible</span><b>Yes</b></li><li><span>Sensor &amp; camera ready</span><b>Model-specific</b></li><li><span>Recovery points</span><b>Rated</b></li><li><span>Finish</span><b>Powder coat</b></li></ul>
+      <a href="#" class="btn">Explore protection <svg><use href="#arr"/></svg></a>
+    </div>
+  </section>
+
+  <section class="sec" id="compare">
+    <header class="sh"><h2>Which light is right for you?</h2><p class="sh__aside">Buying guidance from our fitment team.</p></header>
+    <div class="tbl" role="table" aria-label="Driving light comparison">
+      <div class="tbl__row tbl__row--head" role="row"><span role="columnheader"></span><span role="columnheader"><img src="../assets/img/products/meridian-7.webp" alt="" loading="lazy">Meridian 7"</span><span role="columnheader"><img src="../assets/img/products/seeker-180.webp" alt="" loading="lazy">Seeker 180 pair</span><span role="columnheader"><img src="../assets/img/products/seeker-180.webp" alt="" loading="lazy">Seeker 180 spot</span></div>
+      <div class="tbl__row" role="row"><span role="rowheader">Best for</span><span>All-round touring</span><span>Long gravel roads</span><span>Budget upgrade</span></div>
+      <div class="tbl__row" role="row"><span role="rowheader">Beam pattern</span><span>Combo</span><span>Spot</span><span>Spot</span></div>
+      <div class="tbl__row" role="row"><span role="rowheader">Units</span><span>Pair kit</span><span>Pair</span><span>Single</span></div>
+      <div class="tbl__row" role="row"><span role="rowheader">Wiring harness</span><span><svg><use href="#chk"/></svg></span><span><svg><use href="#chk"/></svg></span><span>—</span></div>
+      <div class="tbl__row" role="row"><span role="rowheader">Price</span><span><b>$899</b></span><span><b>$449</b></span><span><b>$249</b></span></div>
+      <div class="tbl__row tbl__row--cta" role="row"><span></span><span><a href="#" class="btn btn--sm">Shop</a></span><span><a href="#" class="btn btn--sm btn--line">Shop</a></span><span><a href="#" class="btn btn--sm btn--line">Shop</a></span></div>
+    </div>
+  </section>
+
+  <section class="sec sec--grey">
+    <header class="sh"><h2>Build sheets</h2><a href="#" class="more">All builds <svg><use href="#arr"/></svg></a></header>
+    <div class="builds">
+      <article class="bs"><img src="../assets/img/hilux.webp" alt="" loading="lazy"><div class="bs__body"><p class="tag tag--dark">Toyota HiLux · Touring</p><h3>The weekend basecamp</h3><ul><li><span>Bull bar</span><span>Protection</span></li><li><span>Awning</span><span>Camping</span></li><li><span>Driving lights</span><span>Lighting</span></li><li><span>Suspension kit</span><span>Suspension</span></li></ul><a href="#" class="btn btn--sm">Shop this build <svg><use href="#arr"/></svg></a></div></article>
+      <article class="bs"><img src="../assets/img/crew.webp" alt="" loading="lazy"><div class="bs__body"><p class="tag tag--dark">LandCruiser 70 · Towing</p><h3>The van-towing tourer</h3><ul><li><span>Canopy</span><span>Canopies</span></li><li><span>Roof rack</span><span>Storage</span></li><li><span>Snorkel</span><span>Snorkels</span></li><li><span>Recovery kit</span><span>Recovery</span></li></ul><a href="#" class="btn btn--sm">Shop this build <svg><use href="#arr"/></svg></a></div></article>
+      <article class="bs"><img src="../assets/img/shark6.webp" alt="" loading="lazy"><div class="bs__body"><p class="tag tag--dark">BYD Shark 6 · Outback</p><h3>Shark 6, outback ready</h3><ul><li><span>Bull bar</span><span>Protection</span></li><li><span>Light bar</span><span>Lighting</span></li><li><span>Rear protection</span><span>Protection</span></li><li><span>Compressor</span><span>Air &amp; tyre</span></li></ul><a href="#" class="btn btn--sm">Shop this build <svg><use href="#arr"/></svg></a></div></article>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="story__in">
+      <p class="tag">The TJM standard</p>
+      <h2>Designed. Tested.<br>Fitted. Backed.</h2>
+      <div class="pillars">
+        <div><b>Designed</b><p>Engineered around each vehicle’s chassis, airbags and sensors.</p></div>
+        <div><b>Tested</b><p>Proven on Australian corrugations, sand and rock before release.</p></div>
+        <div><b>Fitted</b><p>Installed by TJM specialists in stores across the country.</p></div>
+        <div><b>Backed</b><p>Covered by the TJM warranty, wherever the road goes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="guides">
+    <header class="sh"><h2>Install guides &amp; stories</h2><a href="#" class="more">Knowledge base <svg><use href="#arr"/></svg></a></header>
+    <div class="guides">
+      <a href="#" class="gd"><img src="../assets/img/navara-anatomy.webp" alt="" loading="lazy"><span class="gd__meta"><em>Guide</em><em>Intermediate</em><em>45 min</em></span><b>Fitting a bull bar with airbag-compatible mounts</b></a>
+      <a href="#" class="gd"><img src="../assets/img/roofrack.webp" alt="" loading="lazy"><span class="gd__meta"><em>Guide</em><em>Beginner</em><em>20 min</em></span><b>Loading a roof rack: weight limits and distribution</b></a>
+      <a href="#" class="gd"><img src="../assets/img/meridian.webp" alt="" loading="lazy"><span class="gd__meta"><em>Story</em><em>5 min read</em></span><b>Night drive: Meridian on outback gravel</b></a>
+      <a href="#" class="gd"><img src="../assets/img/prado.webp" alt="" loading="lazy"><span class="gd__meta"><em>Story</em><em>6 min read</em></span><b>Building the Prado 250 for family touring</b></a>
+    </div>
+  </section>
+
+  <section class="sec sec--tight">
+    <div class="brands">
+      <p>Leading brands, one counter</p>
+      <img src="../assets/img/brands/xgs.webp" alt="XGS" loading="lazy"><img src="../assets/img/brands/torq.webp" alt="Torq Winch" loading="lazy"><img src="../assets/img/brands/yakima.webp" alt="Yakima" loading="lazy"><img src="../assets/img/brands/hema.webp" alt="Hema" loading="lazy"><img src="../assets/img/brands/narva.webp" alt="Narva" loading="lazy"><img src="../assets/img/brands/rhinorack.webp" alt="Rhino-Rack" loading="lazy"><img src="../assets/img/brands/gme.webp" alt="GME" loading="lazy"><img src="../assets/img/brands/uniden.webp" alt="Uniden" loading="lazy">
+    </div>
+  </section>
+
+  <section class="dealer" id="dealer">
+    <div class="dealer__txt">
+      <p class="tag tag--dark">Find a dealer</p>
+      <h2>Book a fitting near you.</h2>
+      <form class="dealer__form" onsubmit="return false"><label class="vh" for="pc">Postcode</label><input id="pc" placeholder="Enter postcode" inputmode="numeric"><button class="btn" type="submit">Search <svg><use href="#arr"/></svg></button></form>
+      <ul class="dealer__feat"><li><svg><use href="#chk"/></svg>Fitting &amp; installation</li><li><svg><use href="#chk"/></svg>Click &amp; collect</li><li><svg><use href="#chk"/></svg>Expert advice</li></ul>
+    </div>
+    <img class="dealer__map" src="../assets/img/au-dots.svg" alt="" loading="lazy">
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="ft__news">
+    <div><h2>Product launches &amp; fitment updates.</h2><p>Monthly. Unsubscribe anytime.</p></div>
+    <form class="ft__form" onsubmit="return false"><label class="vh" for="em">Email</label><input id="em" type="email" placeholder="Email address"><button class="btn" type="submit">Subscribe</button></form>
+  </div>
+  <div class="ft__cols">
+    <div><img src="../assets/img/logo.svg" alt="TJM" width="80" height="45"></div>
+    <nav><b>Shop</b><a href="#">Protection</a><a href="#">Suspension</a><a href="#">Lighting</a><a href="#">Recovery</a></nav>
+    <nav><b>Support</b><a href="#">Fitment finder</a><a href="#">Install guides</a><a href="#">Warranty</a><a href="#">Returns</a></nav>
+    <nav><b>Company</b><a href="#">About TJM</a><a href="#">Find a dealer</a><a href="#">Careers</a><a href="#">Contact</a></nav>
+  </div>
+  <p class="ft__legal"><span>© TJM 4x4 — Concept D preview · Sample content</span><span class="pay"><img src="../assets/img/pay/visa.webp" alt="Visa"><img src="../assets/img/pay/mastercard.webp" alt="Mastercard"><img src="../assets/img/pay/afterpay.webp" alt="Afterpay"><img src="../assets/img/pay/zip.webp" alt="Zip"></span></p>
+</footer>
+
+<script>
+(() => {
+  const V = { BYD: ['Shark 6'], Ford: ['Ranger', 'Everest'], Isuzu: ['D-Max', 'MU-X'], Mazda: ['BT-50'], Mitsubishi: ['Triton'], Nissan: ['Navara'], Toyota: ['HiLux', 'LandCruiser 70', 'LandCruiser 300', 'Prado 250'] };
+  const YRS = Array.from({ length: 15 }, (_, i) => 2026 - i);
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const mk = $('#mk'), md = $('#md'), yr = $('#yr'), out = $('[data-out]');
+  const fill = (el, list) => { el.innerHTML = '<option value="">Select</option>' + list.map((v) => `<option>${v}</option>`).join(''); el.disabled = !list.length; };
+  fill(mk, Object.keys(V));
+  mk.onchange = () => { fill(md, V[mk.value] || []); fill(yr, []); };
+  md.onchange = () => fill(yr, md.value ? YRS : []);
+  $('[data-finder]').onsubmit = (e) => {
+    e.preventDefault();
+    const ok = mk.value && md.value && yr.value;
+    out.textContent = ok ? `Showing parts engineered for the ${yr.value} ${mk.value} ${md.value}.` : 'Select make, model and year.';
+    if (ok) $('[data-garage]').textContent = `${yr.value} ${md.value}`;
+  };
+  $$('[data-q]').forEach((b) => (b.onclick = () => { const [m, n] = b.dataset.q.split('|'); mk.value = m; fill(md, V[m]); md.value = n; fill(yr, YRS); $$('[data-q]').forEach((x) => x.classList.toggle('on', x === b)); yr.focus(); }));
+  $$('[data-chips] button').forEach((b) => (b.onclick = () => { $$('[data-chips] button').forEach((x) => x.classList.toggle('on', x === b)); $$('.pc').forEach((p) => (p.hidden = b.dataset.c !== 'all' && p.dataset.c !== b.dataset.c)); }));
+  const bar = $('[data-cmpbar]');
+  $$('.cmp input').forEach((c) => (c.onchange = () => { const n = $$('.cmp input:checked').length; $('[data-cmpn]').textContent = `${n} selected`; bar.classList.toggle('on', n > 0); }));
+})();
+</script>
+</body>
+</html>
