@@ -313,6 +313,7 @@
     const [m, n] = b.dataset.quick.split('|');
     mk.value = m; fill(md, VEHICLES[m] || [], 'Select model'); md.value = n; fill(yr, YEARS, 'Select year');
     $$('[data-quick]').forEach((x) => x.classList.toggle('on', x === b));
+    if (typeof finderUI === 'function') finderUI();
     yr.focus();
   }));
   [mk, md].forEach((s) => s.addEventListener('change', () => $$('[data-quick]').forEach((x) => x.classList.toggle('on', x.dataset.quick === `${mk.value}|${md.value}`))));
@@ -328,12 +329,35 @@
   let garage = null;
   try { garage = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* ignore */ }
   applyGarage(garage);
+
+  /* Finder states: done / next step, live summary in the button, clear */
+  const vfields = [mk, md, yr].map((s) => s.closest('.vfield'));
+  const goBtn = $('[data-finder] .vbar__go > span');
+  const sum = document.createElement('small'); sum.className = 'vbar__sum'; goBtn.appendChild(sum);
+  const clr = document.createElement('button'); clr.type = 'button'; clr.className = 'vfind__clear'; clr.textContent = 'Clear vehicle';
+  const quick = $('.vfind__quick'); if (quick) quick.appendChild(clr);
+  const finderUI = () => {
+    const vals = [mk.value, md.value, yr.value];
+    const next = vals.findIndex((v) => !v);
+    vfields.forEach((f, k) => { f.classList.toggle('is-done', !!vals[k]); f.classList.toggle('is-next', k === next); });
+    const picked = [yr.value, mk.value, md.value].filter(Boolean).join(' ');
+    sum.textContent = picked; goBtn.classList.toggle('has-sum', !!picked);
+    clr.hidden = !mk.value;
+  };
+  [mk, md, yr].forEach((s) => s.addEventListener('change', finderUI));
+  clr.addEventListener('click', () => {
+    mk.value = ''; fill(md, [], 'Select model'); fill(yr, [], 'Select year');
+    $$('[data-quick]').forEach((x) => x.classList.remove('on'));
+    try { localStorage.removeItem(KEY); } catch (err) { /* ignore */ }
+    garage = null; applyGarage(null); finderUI(); mk.focus();
+  });
+  finderUI();
   $('[data-finder]').addEventListener('submit', (e) => {
     e.preventDefault();
     if (!mk.value || !md.value || !yr.value) { (mk.value ? (md.value ? yr : md) : mk).focus(); return; }
     garage = { make: mk.value, model: md.value, year: yr.value };
     try { localStorage.setItem(KEY, JSON.stringify(garage)); } catch (err) { /* ignore */ }
-    applyGarage(garage);
+    applyGarage(garage); finderUI();
     notify(`${garage.year} ${garage.make} ${garage.model} added to My Garage`);
   });
   }

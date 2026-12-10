@@ -1438,3 +1438,35 @@ h1, h2, h3, h4, p, figure, blockquote, dl { margin: 0; }
 .header.solid .hsearch__caret { background: var(--ink); }
 @keyframes caret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hsearch__caret { animation: none; } }
+
+/* ===== Finder v2: numbered steps, next-step cue, bold values, live summary ===== */
+.vfind { background: radial-gradient(38% 90% at 68% 50%, rgba(255, 230, 0, .08), transparent 70%), var(--ink-2); }
+.vbar { counter-reset: vstep; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 30px 60px -26px rgba(0, 0, 0, .8); }
+.vfield { counter-increment: vstep; height: 92px; }
+.vfield__lbl { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+.vfield__lbl::before { content: counter(vstep); display: grid; place-items: center; width: 22px; height: 22px; flex: none; background: var(--surface); color: var(--muted); font: 800 13px/1 var(--display); letter-spacing: 0; transition: background .3s, color .3s; }
+.vfield.is-next .vfield__lbl { color: var(--ink); }
+.vfield.is-next .vfield__lbl::before { background: var(--yellow); color: var(--ink); }
+.vfield.is-next::after { transform: scaleX(1); }
+.vfield.is-done .vfield__lbl::before { content: ""; background: #0c0c0d no-repeat center / 13px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffe600' stroke-width='3.4'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+.vfind .vfield.is-done select { font: 800 24px/1.05 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+.vfind .vfield.is-done select option { font: 500 16px var(--f); text-transform: none; }
+.vfield.is-next:not(:focus-within):not(.open)::after { animation: vnext 1.8s var(--ease) infinite; }
+@keyframes vnext { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+.vbar__go > span { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.vbar__sum { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 12.5px/1 var(--f); letter-spacing: .01em; text-transform: none; color: rgba(12, 12, 13, .62); }
+.vbar__sum:empty { display: none; }
+
+.vchip { height: 38px; align-items: center; padding: 0 14px; background: rgba(255, 255, 255, .04); }
+.vchip:hover { background: rgba(255, 230, 0, .1); }
+.vfind__clear { margin-left: 6px; font-size: 13.5px; font-weight: 600; color: rgba(255, 255, 255, .6); text-decoration: underline; text-underline-offset: 3px; }
+.vfind__clear:hover { color: var(--yellow); }
+.vfind__clear[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .vfield { height: 80px; }
+  .vfind .vfield.is-done select { font-size: 21px; }
+  .vfield + .vfield::before { left: 20px; right: 20px; top: 0; bottom: auto; width: auto; height: 1px; }
+}
+@media (prefers-reduced-motion: reduce) { .vfield.is-next::after { animation: none; } }
