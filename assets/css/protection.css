@@ -4,22 +4,22 @@
    ========================================================================== */
 
 /* ---------- Hero ---------- */
-.phero { position: relative; display: flex; align-items: flex-end; height: max(620px, min(84svh, 800px)); color: #fff; background: var(--ink); overflow: hidden; isolation: isolate; }
+.phero { position: relative; display: flex; align-items: flex-end; height: max(520px, min(68svh, 640px)); color: #fff; background: var(--ink); overflow: hidden; isolation: isolate; }
 .phero__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%; animation: pheroIn 2.4s var(--ease) both; }
 @keyframes pheroIn { from { transform: scale(1.08); } to { transform: scale(1); } }
 .phero::before { content: ""; position: absolute; inset: 0; z-index: -1; background:
   linear-gradient(90deg, rgba(12, 12, 13, .84) 0%, rgba(12, 12, 13, .5) 38%, rgba(12, 12, 13, 0) 66%),
   linear-gradient(0deg, rgba(12, 12, 13, .7) 0%, rgba(12, 12, 13, 0) 34%),
   linear-gradient(180deg, rgba(12, 12, 13, .55) 0%, rgba(12, 12, 13, 0) 26%); }
-.phero__in { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(56px, 6vw, 96px); }
+.phero__in { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(44px, 4.5vw, 72px); }
 .crumbs { position: absolute; top: calc(38px + var(--header-h) + 28px); left: var(--g); }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font: 600 13px/1 var(--f); color: rgba(255, 255, 255, .62); }
 .crumbs li + li::before { content: "/"; margin-right: 8px; color: rgba(255, 255, 255, .35); }
 .crumbs a:hover { color: #fff; }
 .crumbs [aria-current] { color: var(--yellow); }
-.phero__title { max-width: 17ch; font-size: clamp(44px, 5.4vw, 84px); line-height: .92; }
+.phero__title { max-width: 17ch; font-size: clamp(42px, 4.8vw, 76px); line-height: .92; }
 .phero__title .y { display: block; }
-.phero__lede { max-width: 46ch; margin: 20px 0 32px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.6; color: rgba(255, 255, 255, .84); }
+.phero__lede { max-width: 46ch; margin: 18px 0 28px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; color: rgba(255, 255, 255, .84); }
 .phero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .phero__txt > * { animation: pheroUp 1s var(--ease) both; }
 .phero__lede { animation-delay: .12s; }
@@ -177,7 +177,7 @@ body:has(.header.solid:not(.hide)) .pnav { top: var(--header-h); }
   .ptile { aspect-ratio: 3 / 3.4; }
 }
 @media (max-width: 600px) {
-  .phero { height: max(600px, min(88svh, 780px)); }
+  .phero { height: max(520px, min(76svh, 660px)); }
   .phero__ctas .btn { width: 100%; justify-content: space-between; }
   .pnav__in { padding-right: var(--g); }
   .pintro__pts { grid-template-columns: 1fr; gap: 18px; }
@@ -192,4 +192,6 @@ body:has(.header.solid:not(.hide)) .pnav { top: var(--header-h); }
   .faq details > div { padding-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .phero__img, .phero__txt > *, .vid__play::before, }
+  .phero__img, .phero__txt > *, .vid__play::before { animation: none; }
+}
+

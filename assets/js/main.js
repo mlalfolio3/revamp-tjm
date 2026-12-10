@@ -139,6 +139,36 @@
   /* Search */
   sBtn.addEventListener('click', () => { const o = sPanel.classList.toggle('open'); sBtn.setAttribute('aria-expanded', o); header.classList.add('solid'); if (o) $('input', sPanel).focus(); else onScroll(); });
 
+  /* Search hint: types "Search protection", erases, then "Search bull bars", "Search suspension"… */
+  const sHint = $('span', sBtn), sInput = $('input', sPanel);
+  if (sHint) {
+    const WORDS = ['protection', 'bull bars', 'suspension', 'canopies', 'driving lights', 'winches', 'snorkels', 'rooftop tents'];
+    sHint.innerHTML = 'Search <b class="hsearch__w"></b><i class="hsearch__caret" aria-hidden="true"></i>';
+    const w = $('.hsearch__w', sHint);
+    const setText = (t) => { w.textContent = t; if (sInput) sInput.placeholder = `Search ${t || WORDS[0]}`; };
+    const paused = () => document.hidden || sPanel.classList.contains('open');
+    if (RM) { /* no typing for reduced motion: swap whole words */
+      let i = 0; setText(WORDS[0]);
+      setInterval(() => { if (!paused()) setText(WORDS[(i = (i + 1) % WORDS.length)]); }, 2600);
+    } else {
+      let wi = 0, ci = 0, del = false;
+      const tick = () => {
+        if (paused()) { setTimeout(tick, 500); return; }
+        const word = WORDS[wi];
+        if (!del) {
+          ci++; setText(word.slice(0, ci));
+          if (ci === word.length) { del = true; setTimeout(tick, 1700); return; }
+          setTimeout(tick, 75 + Math.random() * 45);
+        } else {
+          ci--; setText(word.slice(0, ci));
+          if (ci === 0) { del = false; wi = (wi + 1) % WORDS.length; setTimeout(tick, 350); return; }
+          setTimeout(tick, 35);
+        }
+      };
+      setTimeout(tick, 900);
+    }
+  }
+
   /* Drawer */
   const drawer = $('[data-drawer]');
   const setDrawer = (o) => { drawer.classList.toggle('open', o); drawer.setAttribute('aria-hidden', !o); document.body.style.overflow = o ? 'hidden' : ''; };

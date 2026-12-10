@@ -1430,3 +1430,11 @@ h1, h2, h3, h4, p, figure, blockquote, dl { margin: 0; }
   .aparts { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .apanel { animation: none; } .hs::before { animation: none; } }
+
+/* Header search: typing hint */
+.hsearch__w { font-weight: 600; color: #fff; }
+.header.solid .hsearch__w { color: var(--ink); }
+.hsearch__caret { display: inline-block; width: 1.5px; height: 1.05em; margin-left: 1px; vertical-align: -.15em; background: var(--yellow); animation: caret 1s steps(1) infinite; }
+.header.solid .hsearch__caret { background: var(--ink); }
+@keyframes caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hsearch__caret { animation: none; } }
