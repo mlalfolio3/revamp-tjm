@@ -194,4 +194,3 @@ body:has(.header.solid:not(.hide)) .pnav { top: var(--header-h); }
 @media (prefers-reduced-motion: reduce) {
   .phero__img, .phero__txt > *, .vid__play::before { animation: none; }
 }
-

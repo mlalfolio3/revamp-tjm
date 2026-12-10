@@ -421,3 +421,5 @@ input:focus-visible + .opt__dot { outline: 2px solid var(--ink); outline-offset:
 
 /* Amounts in the summary use the same price face as item prices and the total */
 .cosum__rows dd:not(.mute) { font: 700 19px/1 var(--display); letter-spacing: .01em; }
+/* Thank-you view: summary removed, confirmation full width */
+.co__in.is-done { grid-template-columns: minmax(0, 1fr); }

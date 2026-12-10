@@ -540,6 +540,15 @@
       showMine();
     }
 
+    /* Store links (#stores) open the preferred-store dropdown in the header */
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href="#stores"], a[href="index.html#stores"]');
+      if (!a || !tLoc) return;
+      e.preventDefault();
+      header.classList.remove('hide');
+      if (!tLoc.classList.contains('is-open')) setTimeout(() => { tLoc.click(); const i = $('#hpop-loc input'); if (i) i.focus({ preventScroll: true }); }, 60);
+    });
+
     /* Quick quote: pick a vehicle first */
     const quo = make(tQuo, 'hpop-quo', 'hpop--quo', `
       <div class="hpop__head"><p class="hpop__title">Select your vehicle</p><button type="button" class="hpop__x" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>

@@ -273,8 +273,9 @@
     const lis = $$('.ckdone__next li');
     lis[0].hidden = !fitted.length; lis[2].hidden = !fitted.length;
     $('[data-ck]').hidden = true; const d = $('[data-done]'); d.hidden = false; d.focus();
-    $('.ck__sum .cosum__head a').remove();
-    $('[data-promo]').remove();
+    /* thank-you view: no order summary, the confirmation takes the full width */
+    $('.ck__sum').remove();
+    const coIn = d.closest('.co__in'); if (coIn) coIn.classList.add('is-done');
     scrollTo({ top: 0, behavior: 'smooth' });
     try { localStorage.setItem('tjm-cart', '[]'); } catch (e) { /* ignore */ }
   };

@@ -204,7 +204,7 @@ body:has(.header.hide) .filters { top: calc(64px + 24px); }
 @media (max-width: 600px) { .lcard__fit { font-size: 12px; } .lgrid--list .lcard__fit { font-size: 12px; } }
 
 /* ===== Finder inside the results column + gate joined under it (live-site flow) ===== */
-.vfind--in { position: relative; z-index: 6; padding: clamp(24px, 2.6vw, 36px); margin-bottom: 0; border: 0; background: url("../img/topo.svg") center / cover no-repeat, var(--ink-2); }
+.vfind--in { position: relative; z-index: 6; padding: clamp(24px, 2.6vw, 36px); margin-bottom: 0; border: 0; background: url("../img/topo.svg") 22% 50% / 1700px auto no-repeat, var(--ink-2); }
 .vfind--in::before { content: ""; position: absolute; inset: 0; background: rgba(28, 28, 30, .88); pointer-events: none; }
 .vfind--in > * { position: relative; }
 .vfind--in .vfind__in { display: grid; grid-template-columns: 1fr; gap: 18px; }
@@ -242,3 +242,7 @@ body:has(.header.hide) .filters { top: calc(64px + 24px); }
 .plp.is-gated .filters { align-self: stretch; }
 .plp.is-gated .plp__main { min-height: 100%; }
 .plp.is-gated .filters { position: static; max-height: none; }
+
+/* Outback finder: same topo "road" background as the other finders */
+.vfind--in { background: radial-gradient(45% 80% at 70% 40%, rgba(255, 230, 0, .1), transparent 70%), url("../img/topo.svg") 22% 50% / 1700px auto no-repeat, var(--ink-2); }
+.vfind--in::before { background: linear-gradient(0deg, rgba(28, 28, 30, .45), rgba(28, 28, 30, .1)); }

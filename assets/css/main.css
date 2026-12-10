@@ -1619,3 +1619,40 @@ h1, h2, h3, h4, p, figure, blockquote, dl { margin: 0; }
 /* Shop by category: centred heading */
 .index .sec__head { grid-template-columns: 1fr; justify-items: center; text-align: center; }
 .index .sec__head .eyebrow { justify-content: center; }
+/* Fitted by TJM: dark topo panel instead of flat yellow */
+.duo__panel--yellow { background: radial-gradient(55% 45% at 50% 30%, rgba(255, 230, 0, .12), transparent 70%), url(../img/topo.svg) 70% 0 / 1500px auto no-repeat, var(--ink-2); color: #fff; }
+.duo__panel--yellow::before { background: linear-gradient(0deg, var(--ink-2) 18%, rgba(28, 28, 30, .55) 55%, rgba(28, 28, 30, .2)); }
+.duo__panel--yellow > :not(.duo__in):not(.duo__mark) { display: none; }
+.duo__panel--yellow p { color: rgba(255, 255, 255, .78); }
+.duo__panel--yellow .btn { --ib: var(--ink); --if: var(--yellow); }
+.duo__mark { filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .55)); }
+
+/* ===== Quick Quote band (live layout): yellow, copy left, Qik Quote image right ===== */
+.qq { background: var(--yellow); color: var(--ink); }
+.qq__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: center; padding-block: clamp(56px, 6vw, 96px); }
+.qq__title { margin: 0 0 16px; font-size: clamp(30px, 3vw, 48px); line-height: .95; max-width: 20ch; }
+.qq__txt p { max-width: 46ch; margin: 0 0 26px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.55; color: #2b2a27; }
+.qq__img { display: block; justify-self: center; width: 100%; max-width: 600px; }
+.qq__img img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease); }
+.qq__img:hover img { transform: scale(1.03); }
+@media (max-width: 820px) { .qq__in { grid-template-columns: 1fr; } .qq__img { order: -1; max-width: 460px; } }
+
+/* Quick Quote band: copy on white (left), live Qik Quote image on yellow (right) */
+.qq { background: linear-gradient(90deg, #fff 50%, var(--yellow) 50%); }
+.qq__in { padding-block: 0; gap: 0; align-items: stretch; }
+.qq__txt { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(56px, 6vw, 96px) clamp(32px, 5vw, 96px) clamp(56px, 6vw, 96px) 0; }
+.qq__img { display: grid; place-items: center; max-width: none; padding: clamp(40px, 5vw, 80px) 0 clamp(40px, 5vw, 80px) clamp(32px, 5vw, 96px); }
+.qq__img img { max-width: 600px; }
+@media (max-width: 820px) {
+  .qq { background: #fff; }
+  .qq__img { order: -1; margin-inline: calc(-1 * var(--g)); padding: 36px var(--g); background: var(--yellow); }
+  .qq__txt { padding: 40px 0 48px; }
+}
+.hpop__mine[hidden] { display: none; }
+/* Quick Quote band: dark topo copy side (same "road" lines as the finder) next to the yellow image side */
+.qq { position: relative; background: linear-gradient(90deg, transparent 50%, var(--yellow) 50%), radial-gradient(40% 80% at 30% 50%, rgba(255, 230, 0, .08), transparent 70%), url("../img/topo.svg") 0 50% / 1600px auto no-repeat, var(--ink-2); color: #fff; }
+.qq__txt p { color: rgba(255, 255, 255, .78); }
+.qq__title { color: #fff; }
+.qq .btn--ink { --bg: var(--yellow); --fg: var(--ink); --ib: #fff; --if: var(--ink); background: var(--yellow); color: var(--ink); }
+.qq .btn--ink > i { background: #fff; color: var(--ink); }
+@media (max-width: 820px) { .qq { background: url("../img/topo.svg") center / cover no-repeat, var(--ink-2); } }
