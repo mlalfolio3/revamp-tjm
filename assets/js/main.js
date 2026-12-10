@@ -321,7 +321,7 @@
   const KEY = 'tjm-garage';
   const applyGarage = (v) => {
     const label = v ? `${v.year} ${v.make} ${v.model}` : null;
-    $('[data-garage]').classList.toggle('set', !!v);
+    $('[data-garage]')?.classList.toggle('set', !!v);
     $$('[data-garage-label]').forEach((el) => { el.textContent = label || (el.closest('.gbar') ? 'No vehicle added' : 'Add your vehicle'); });
     const s = $('[data-finder-saved]'); s.classList.toggle('on', !!v); s.textContent = v ? `● Saved to My Garage — ${label}` : '';
     if (v) { fill(md, VEHICLES[v.make] || [], 'Select model'); fill(yr, YEARS, 'Select year'); mk.value = v.make; md.value = v.model; yr.value = v.year; }
