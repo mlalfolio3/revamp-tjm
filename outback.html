@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Sarabun:wght@400;500;600;700&display=swap">
   <link rel="preload" as="image" href="assets/img/protection/bars/outback.webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/main.css?v=20261210y">
-  <link rel="stylesheet" href="assets/css/protection.css?v=20261210y">
-  <link rel="stylesheet" href="assets/css/listing.css?v=20261210y">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261211l">
+  <link rel="stylesheet" href="assets/css/protection.css?v=20261211l">
+  <link rel="stylesheet" href="assets/css/listing.css?v=20261211l">
 </head>
 <body id="top" data-light-top>
 
@@ -217,24 +217,6 @@
     </div>
   </nav>
 
-  <!-- VEHICLE FINDER -->
-  <section class="vfind" id="vehicle" aria-label="Find an Outback bull bar by vehicle">
-    <form class="wrap vfind__in" data-finder>
-      <div class="vfind__head">
-        <span class="eyebrow eyebrow--light">Select your 4x4</span>
-        <h2 class="vfind__title">Find an Outback that <span class="y">fits your 4x4.</span></h2>
-      </div>
-      <div class="vbar">
-        <label class="vfield"><span class="vfield__lbl">Make</span><select id="f-make" required><option value="">Select make</option></select><svg class="icon"><use href="#i-chev"/></svg></label>
-        <label class="vfield"><span class="vfield__lbl">Model</span><select id="f-model" required disabled><option value="">Select model</option></select><svg class="icon"><use href="#i-chev"/></svg></label>
-        <label class="vfield"><span class="vfield__lbl">Year</span><select id="f-year" required disabled><option value="">Select year</option></select><svg class="icon"><use href="#i-chev"/></svg></label>
-        <button class="btn vbar__go" type="submit"><span>Find Outback</span><i><svg class="icon"><use href="#i-arrow"/></svg></i></button>
-      </div>
-      <div class="vfind__quick"><span class="vfind__pop">Popular</span><button type="button" class="vchip" data-quick="Toyota|HiLux"><small>Toyota</small>HiLux</button><button type="button" class="vchip" data-quick="Ford|Ranger"><small>Ford</small>Ranger</button><button type="button" class="vchip" data-quick="Toyota|Prado"><small>Toyota</small>Prado</button><button type="button" class="vchip" data-quick="Nissan|Navara"><small>Nissan</small>Navara</button><button type="button" class="vchip" data-quick="Mitsubishi|Triton"><small>Mitsubishi</small>Triton</button><button type="button" class="vchip" data-quick="Mazda|BT-50"><small>Mazda</small>BT-50</button></div>
-      <p class="vfind__saved" data-finder-saved></p>
-    </form>
-  </section>
-
   <!-- LISTING -->
   <section class="plp" id="products" aria-label="Outback bull bars">
     <div class="wrap plp__in">
@@ -251,6 +233,24 @@
       </aside>
 
       <div class="plp__main">
+        <!-- VEHICLE FINDER -->
+      <div class="vfind vfind--in" id="vehicle" role="region" aria-label="Find an Outback bull bar by vehicle">
+        <form class="vfind__in" data-finder>
+          <div class="vfind__head">
+            <span class="eyebrow eyebrow--light">Select your 4x4</span>
+            <h2 class="vfind__title">Find an Outback that <span class="y">fits your 4x4.</span></h2>
+          </div>
+          <div class="vbar">
+            <label class="vfield"><span class="vfield__lbl">Make</span><select id="f-make" required><option value="">Select make</option></select><svg class="icon"><use href="#i-chev"/></svg></label>
+            <label class="vfield"><span class="vfield__lbl">Model</span><select id="f-model" required disabled><option value="">Select model</option></select><svg class="icon"><use href="#i-chev"/></svg></label>
+            <label class="vfield"><span class="vfield__lbl">Year</span><select id="f-year" required disabled><option value="">Select year</option></select><svg class="icon"><use href="#i-chev"/></svg></label>
+            <button class="btn vbar__go" type="submit"><span>Find Outback</span><i><svg class="icon"><use href="#i-arrow"/></svg></i></button>
+          </div>
+          <div class="vfind__quick"><span class="vfind__pop">Popular</span><button type="button" class="vchip" data-quick="Toyota|HiLux"><small>Toyota</small>HiLux</button><button type="button" class="vchip" data-quick="Ford|Ranger"><small>Ford</small>Ranger</button><button type="button" class="vchip" data-quick="Toyota|Prado"><small>Toyota</small>Prado</button><button type="button" class="vchip" data-quick="Nissan|Navara"><small>Nissan</small>Navara</button><button type="button" class="vchip" data-quick="Mitsubishi|Triton"><small>Mitsubishi</small>Triton</button><button type="button" class="vchip" data-quick="Mazda|BT-50"><small>Mazda</small>BT-50</button></div>
+          <p class="vfind__saved" data-finder-saved></p>
+        </form>
+      </div>
+        <div class="lgate" data-gate></div>
         <div class="ltool">
           <button type="button" class="ltool__filter" data-filters-open><svg class="icon"><use href="#i-filter"/></svg>Filters<em data-fcount></em></button>
           <p class="ltool__count" data-count aria-live="polite"></p>
@@ -327,7 +327,7 @@
 </footer>
 
 <div class="toast" role="status" aria-live="polite" data-toast><svg class="icon"><use href="#i-check"/></svg><span></span></div>
-<script src="assets/js/main.js?v=20261210y" defer></script>
-<script src="assets/js/listing.js?v=20261210y" defer></script>
+<script src="assets/js/main.js?v=20261211l" defer></script>
+<script src="assets/js/listing.js?v=20261211l" defer></script>
 </body>
 </html>

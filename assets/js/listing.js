@@ -96,7 +96,7 @@
   /* ---------- Render ---------- */
   const countEl = $('[data-count]'), chipsEl = $('[data-chips]'), fitEl = $('[data-fit]'), emptyEl = $('[data-empty]');
   const moreWrap = $('[data-more-wrap]'), moreTxt = $('[data-more-txt]'), moreBar = $('[data-more-bar]'), applyEl = $('[data-apply]'), fcount = $('[data-fcount]');
-  const vehLabel = (v) => `${v.year} ${v.make} ${v.model}`;
+  const vehLabel = (v) => [v.year, v.make, v.model].filter(Boolean).join(' ');
 
   const counts = () => {
     const base = ITEMS.filter((p) => !st.fit || fitsVehicle(p, st.fit));
@@ -178,13 +178,33 @@
 
   /* Vehicle fit: follows the garage saved by the finder (main.js) */
   const readGarage = () => { try { return JSON.parse(localStorage.getItem('tjm-garage')); } catch (e) { return null; } };
-  st.fit = readGarage();
+  /* Like the live site: no products until the visitor picks a vehicle or asks to view all */
+  const sec = $('#products');
+  const ungate = () => { sec.classList.remove('is-gated'); };
+  const saved = readGarage();
+  if (saved && saved.make && saved.model) st.fit = saved; /* returning visitor: straight to the bars that fit */
+  else sec.classList.add('is-gated');
   const finder = $('[data-finder]');
   if (finder) finder.addEventListener('submit', () => setTimeout(() => {
     const g = readGarage(); if (!g) return;
-    st.fit = g; update();
-    $('#products').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+    st.fit = g; ungate(); update();
+    sec.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
   }, 0));
+  /* gate: sits right under the finder, like the live site */
+  $('[data-gate]').innerHTML = `
+    <div class="lgate__peek" aria-hidden="true">${ITEMS.slice(0, 4).map(card).join('')}</div>
+    <div class="lgate__box">
+    <p class="lgate__msg"><svg class="icon"><use href="#i-target"/></svg><span><a href="#vehicle" data-gate-pick>Select your vehicle above</a> to view the Outback bars that fit</span></p>
+    <span class="lgate__or">or</span>
+    <button type="button" class="btn btn--ink" data-gate-all><span>View all Outback bars</span><i><svg class="icon"><use href="#i-arrow"/></svg></i></button>
+    </div>`;
+  $$('.lgate__peek a, .lgate__peek button', sec).forEach((el) => { el.tabIndex = -1; });
+  $('[data-gate-all]').addEventListener('click', () => { st.fit = null; ungate(); update(); });
+  $('[data-gate-pick]').addEventListener('click', (e) => {
+    e.preventDefault();
+    $('#vehicle').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+    const mk = $('#f-make'); if (mk) setTimeout(() => mk.focus({ preventScroll: true }), RM ? 0 : 450);
+  });
 
   /* Mobile filter drawer */
   const panel = $('[data-filters-panel]');

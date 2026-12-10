@@ -450,6 +450,123 @@
   });
   }
 
+  /* Header dropdowns: account, preferred store, quick quote (like the live site) */
+  {
+    const acts = $('.header__actions');
+    const tAcc = $('.ibtn[aria-label="Account"]', acts), tLoc = $('.ibtn[aria-label="Store locator"]', acts), tQuo = $('.hbtn', acts);
+    const pops = [];
+    const closeAll = (except) => pops.forEach((p) => { if (p !== except) { p.pop.hidden = true; p.btn.setAttribute('aria-expanded', 'false'); p.btn.classList.remove('is-open'); } });
+    const make = (btn, id, cls, html) => {
+      if (!btn) return null;
+      const wrap = document.createElement('div'); wrap.className = 'hdd';
+      btn.before(wrap); wrap.appendChild(btn);
+      const pop = document.createElement('div');
+      pop.className = `hpop ${cls}`; pop.id = id; pop.hidden = true; pop.innerHTML = html;
+      wrap.appendChild(pop);
+      btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', id);
+      const rec = { btn, pop };
+      pops.push(rec);
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const open = pop.hidden;
+        closeAll(rec);
+        pop.hidden = !open; btn.setAttribute('aria-expanded', open); btn.classList.toggle('is-open', open);
+        if (open) { const f = $('input, select', pop); if (f && !matchMedia('(pointer: coarse)').matches) f.focus(); }
+      });
+      return pop;
+    };
+    document.addEventListener('click', (e) => { if (!e.composedPath().some((n) => n.classList && n.classList.contains('hdd'))) closeAll(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+    addEventListener('scroll', () => { if (header.classList.contains('hide')) closeAll(); }, { passive: true });
+
+    /* Account */
+    make(tAcc, 'hpop-acc', 'hpop--acc', `
+      <p class="hacc__title">Welcome to TJM</p>
+      <p class="hacc__sub">Sign in to track orders, save your vehicle and check out faster.</p>
+      <a href="checkout-login.html" class="hacc__btn">Sign in</a>
+      <a href="checkout-login.html" class="hacc__btn hacc__btn--line">Create an account</a>
+      <div class="hacc__links">
+        <a href="#"><svg class="icon"><use href="#i-bag"/></svg>Track an order</a>
+        <a href="checkout-login.html"><svg class="icon"><use href="#i-lock"/></svg>Forgot password</a>
+      </div>`);
+
+    /* Preferred store */
+    const STORES = [
+      { name: 'TJM Coopers Plains', street: 'Unit 1, 711 Boundary Road', suburb: 'Coopers Plains', post: 4108, phone: '(07) 3277 8255' },
+      { name: 'TJM Underwood', street: '3341 Pacific Highway', suburb: 'Slacks Creek', post: 4127, phone: '(07) 3209 3448' },
+      { name: 'TJM Capalaba', street: '5 Green Street', suburb: 'Wynnum', post: 4178, phone: '07 3709 7529' },
+      { name: 'TJM Ipswich', street: '74 Brisbane Rd', suburb: 'Ebbw Vale', post: 4303, phone: '07 3490 6910' },
+      { name: 'TJM Brendale', street: '1 Hinkler Court', suburb: 'Brendale', post: 4500, phone: '(07) 3490 6900' },
+      { name: 'TJM Gold Coast', street: '2 Spencer Road', suburb: 'Gold Coast', post: 4211, phone: '(07) 5596 3472' },
+      { name: 'TJM Caboolture', street: '59 Learjet Drive', suburb: 'Caboolture', post: 4510, phone: '(07) 5499 1400' },
+      { name: 'TJM Toowoomba', street: '25 Carrington Road', suburb: 'Torrington', post: 4350, phone: '1300 786 570' },
+    ];
+    const SKEY = 'tjm-store';
+    let mine = null;
+    try { mine = localStorage.getItem(SKEY); } catch (e) { /* ignore */ }
+    const loc = make(tLoc, 'hpop-loc', 'hpop--loc', `
+      <p class="hpop__title">Change my preferred store</p>
+      <p class="hpop__mine" data-store-mine hidden></p>
+      <label class="hpop__search"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">Postcode</span><input type="text" inputmode="numeric" maxlength="4" placeholder="Enter a postcode" autocomplete="postal-code"></label>
+      <ul class="hpop__stores" data-store-list></ul>`);
+    if (loc) {
+      const inp = $('input', loc), list = $('[data-store-list]', loc), mineEl = $('[data-store-mine]', loc);
+      const showMine = () => {
+        mineEl.hidden = !mine;
+        if (mine) mineEl.innerHTML = `<svg class="icon"><use href="#i-pin"/></svg>My store: <b>${esc(mine)}</b>`;
+        tLoc.classList.toggle('has-store', !!mine);
+      };
+      const renderStores = () => {
+        const q = inp.value.replace(/\D/g, '');
+        if (q.length < 4) { list.innerHTML = ''; return; }
+        const near = STORES.slice().sort((a, b) => Math.abs(a.post - q) - Math.abs(b.post - q)).slice(0, 3);
+        list.innerHTML = `<li class="hpop__lbl">Stores near ${esc(q)}</li>` + near.map((s) => `<li class="hstore${s.name === mine ? ' is-mine' : ''}">
+          <b>${esc(s.name)}</b><span>${esc(s.street)}, ${esc(s.suburb)} QLD ${s.post}</span>
+          <span class="hstore__row"><a href="tel:${s.phone.replace(/[^\d]/g, '')}">${esc(s.phone)}</a>
+          <button type="button" data-set-store="${esc(s.name)}">${s.name === mine ? 'My store' : 'Set as my store'}</button></span></li>`).join('');
+      };
+      inp.addEventListener('input', renderStores);
+      list.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-set-store]'); if (!b) return;
+        mine = b.dataset.setStore;
+        try { localStorage.setItem(SKEY, mine); } catch (err) { /* ignore */ }
+        showMine(); renderStores();
+        notify(`${mine} is now your preferred store`);
+      });
+      showMine();
+    }
+
+    /* Quick quote: pick a vehicle first */
+    const quo = make(tQuo, 'hpop-quo', 'hpop--quo', `
+      <div class="hpop__head"><p class="hpop__title">Select your vehicle</p><button type="button" class="hpop__x" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <form class="hpop__form" novalidate>
+        <label class="hsel"><span class="sr-only">Make</span><select name="make"><option value="">Make *</option>${Object.keys(VEHICLES).map((m) => `<option>${m}</option>`).join('')}</select><svg class="icon"><use href="#i-chev"/></svg></label>
+        <label class="hsel"><span class="sr-only">Model</span><select name="model" disabled><option value="">Model *</option></select><svg class="icon"><use href="#i-chev"/></svg></label>
+        <label class="hsel"><span class="sr-only">Series</span><select name="series" disabled><option value="">Series</option></select><svg class="icon"><use href="#i-chev"/></svg></label>
+        <button type="submit" class="hpop__go" disabled>Get a quote</button>
+      </form>`);
+    if (quo) {
+      const f = $('form', quo), sMk = f.make, sMd = f.model, sSe = f.series, go = $('.hpop__go', quo);
+      const opts = (sel, list, ph) => { sel.innerHTML = `<option value="">${ph}</option>` + list.map((v) => `<option>${v}</option>`).join(''); sel.disabled = !list.length; };
+      const sync = () => { go.disabled = !(sMk.value && sMd.value); };
+      sMk.addEventListener('change', () => { opts(sMd, VEHICLES[sMk.value] || [], 'Model *'); opts(sSe, [], 'Series'); sync(); });
+      sMd.addEventListener('change', () => { opts(sSe, sMd.value ? YEARS.map(String) : [], 'Series'); sync(); });
+      $('.hpop__x', quo).addEventListener('click', () => closeAll());
+      /* start from the saved vehicle, if there is one */
+      try {
+        const g = JSON.parse(localStorage.getItem('tjm-garage'));
+        if (g && VEHICLES[g.make]) { sMk.value = g.make; opts(sMd, VEHICLES[g.make], 'Model *'); sMd.value = g.model; opts(sSe, YEARS.map(String), 'Series'); sSe.value = String(g.year); sync(); }
+      } catch (e) { /* ignore */ }
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (go.disabled) return;
+        try { localStorage.setItem('tjm-quote-vehicle', JSON.stringify({ make: sMk.value, model: sMd.value, series: sSe.value })); } catch (err) { /* ignore */ }
+        closeAll();
+        location.href = $('#quote') ? '#quote' : 'index.html#quote';
+      });
+    }
+  }
+
   /* Anatomy: numbered hotspots, detail panel, auto-advance until the visitor interacts */
   const fig = $('[data-fig]');
   if (fig) {
